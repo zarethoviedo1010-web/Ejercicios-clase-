@@ -1,6 +1,9 @@
 import java.util.Random;
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
+        /*
         Random aleatorio = new Random();
         int D1,D2,sumaD1=0,sumaD2=0;
         System.out.println("BIENVENIDO");
@@ -22,5 +25,29 @@ public class Main {
             System.out.println("Execelnte hubo un empate");
         }
         System.out.println("A finalizado el programa");
+
+         */
+
+
+        Scanner teclado = new Scanner(System.in);
+        int numeros, adivinador, intentos = 0;
+        System.out.println("El usuario solo tiene 3 intentos para adivinar");
+        numeros = (int) (Math.random() * 50) + 1;
+        System.out.println(numeros);
+        do {
+            adivinador = teclado.nextInt();
+            if (adivinador == numeros) {
+                System.out.println("OHH adivinaste ");
+                break;
+            } else if (adivinador < numeros) {
+                System.out.println("El digito es mayor");
+            } else if (adivinador > numeros) {
+                System.out.println("El digito es menor");
+            }
+            intentos++;
+        } while (intentos < 3);
+        if(intentos==3) {
+            System.out.println("OHH ya utlizaste tus tres intentos y no adivibinaste");
+        }
     }
 }
